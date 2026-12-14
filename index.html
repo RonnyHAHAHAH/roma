@@ -114,6 +114,9 @@ const places=[
  {id:'spagna',cat:'sight',name:'Scalinata di Trinità dei Monti',where:'המדרגות הספרדיות · Piazza di Spagna',lat:41.9059,lng:12.4828,
   text:'135 מדרגות שנבנו בין 1723 ל-1725, במימון צרפתי, כדי לחבר את הכנסייה הצרפתית טריניטה דיי מונטי שלמעלה עם הכיכר שלמטה. השם "ספרדיות" מגיע מהשגרירות הספרדית לוותיקן שיושבת בכיכר. למטה נמצאת מזרקת "לה ברקאצ׳ה" בצורת סירה טובעת, של פייטרו ברניני ובנו ג׳אן לורנצו, שמזכירה את הצפת הטיבר ב-1598. בבית שליד המדרגות מת המשורר ג׳ון קיטס, והיום יש בו מוזיאון. באביב המדרגות מתמלאות בעציצי אזליאה ורודים.',
   tip:'אסור לשבת על המדרגות, יש על זה קנס. מסתדר מצוין עם הקורסו ועם טרווי ברגל.',q:'Spanish Steps Piazza di Spagna Roma'},
+ {id:'vatican',cat:'sight',name:'Musei Vaticani',where:'מוזיאוני הוותיקן · Viale Vaticano',lat:41.9065,lng:12.4536,img:'vatican.jpg',
+  text:'אחד מאוספי האמנות הגדולים בעולם, שהאפיפיורים התחילו לאסוף לפני יותר מ-500 שנה. בדרך עוברים בחדרי רפאל, בגלריית המפות המוזהבת ובפסלים קלאסיים, ובסוף מגיעים לקפלה הסיסטינית. את התקרה צייר מיכלאנג׳לו בין 1508 ל-1512, כמעט לבד, ובמרכזה "בריאת האדם", האצבעות שכמעט נוגעות. את "יום הדין" שעל הקיר צייר יותר מעשרים שנה אחר כך.',
+  tip:'חובה להזמין כרטיסים מראש באתר הרשמי. בימי ראשון סגור, חוץ מהיום האחרון של החודש. צריך כתפיים וברכיים מכוסות, ובקפלה עצמה מבקשים שקט ולא לצלם. אל תפספסו בסוף את גרם המדרגות הלולייני.',q:'Musei Vaticani Viale Vaticano Roma'},
  {id:'navona',cat:'sight',name:'Piazza Navona',where:'פיאצה נבונה · ליד הפנתיאון',lat:41.8992,lng:12.4731,img:'navona.jpg',
   text:'הכיכר בנויה בדיוק על האצטדיון של הקיסר דומיטיאנוס מהמאה הראשונה, ולכן היא אליפטית וארוכה. במרכז עומדת מזרקת ארבעת הנהרות של ברניני מ-1651, שמייצגת את הנילוס, הגנגס, הדנובה וריו דה לה פלטה, ומעליה אובליסק. מולה נמצאת הכנסייה סנט׳אנייזה של בורומיני, היריב הגדול של ברניני. האגדה מספרת שהפסלים מסתירים את העיניים מהכנסייה "המכוערת", אבל המזרקה נבנתה לפני החזית, כך שזו רק אגדה.',
   tip:'כיף לשבת ולראות את הציירים ואת אמני הרחוב. המסעדות בכיכר עצמה יקרות, אז אוכלים ברחובות שמסביב. בדצמבר יש בכיכר שוק חג המולד.',q:'Piazza Navona Roma'},
@@ -124,9 +127,9 @@ const places=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const gmap=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q);
 const bounds=L.latLngBounds([41.872,12.445],[41.912,12.502]);const b14=L.latLngBounds([41.853,12.414],[41.935,12.546]);
-const mz=innerWidth<700?14:15;
-const map=L.map('map',{maxBounds:bounds.pad(0.4),minZoom:mz,maxZoom:17,scrollWheelZoom:false}).setView([41.894,12.471],15);
-L.tileLayer('tiles/{z}/{x}/{y}.png',{minZoom:14,maxZoom:17,maxNativeZoom:15,bounds:innerWidth<700?b14:bounds,attribution:'© OpenStreetMap'}).addTo(map);
+const mz=14;
+const map=L.map('map',{maxBounds:b14,minZoom:mz,maxZoom:17,scrollWheelZoom:false}).setView([41.894,12.471],15);
+L.tileLayer('tiles/{z}/{x}/{y}.png',{minZoom:14,maxZoom:17,maxNativeZoom:15,bounds:b14,attribution:'© OpenStreetMap'}).addTo(map);
 L.polyline([[41.9107,12.4764],[41.8962,12.4823]],{color:'#c8264f',weight:6,opacity:.85,lineCap:'round'}).addTo(map)
  .bindTooltip('Via del Corso · רחוב הקניות',{permanent:true,direction:'left',offset:[-14,0],className:'corso'});
 const markers={};
