@@ -13,7 +13,7 @@
 --bg:light-dark(#f8efc8,#231a1d);--ink:light-dark(#2b1d1f,#f8efc8);--soft:light-dark(#6f5a55,#cdbfa8);
 --terra:#ee7aa3;--ochre:#f6e58f;--green:light-dark(#e2457f,#f17aa6);--card:light-dark(#fffaf0,#33262a);--line:light-dark(#f2c7d6,#4a353b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Karantina,Anton,"Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
@@ -38,6 +38,8 @@ header p{margin:12px 0 0;font-size:18px;max-width:60ch;color:#fff7d6}
 .leaflet-tile{filter:sepia(.35) saturate(1.1) hue-rotate(-12deg) brightness(1.03)}
 .card img,.pop img{filter:saturate(1.15) sepia(.12) contrast(1.05)}
 .pin{width:38px;height:38px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;border:3px solid #fff;box-shadow:0 3px 8px #0006}
+.hot .pin{transform:rotate(-45deg) scale(1.25);box-shadow:0 0 0 5px #fff8,0 4px 12px #0007}
+@media(prefers-reduced-motion:no-preference){.pin{transition:transform .25s}}
 .pin b{transform:rotate(45deg);color:#fff;font:700 16px Assistant,sans-serif}
 .leaflet-popup-content{margin:0;width:240px!important;direction:rtl;font:15px/1.5 Assistant,sans-serif}
 .leaflet-popup-content-wrapper{padding:0;overflow:hidden;border-radius:14px}
@@ -150,7 +152,12 @@ const used=['all',...new Set(places.map(p=>p.cat))];
 chips.innerHTML=used.map(k=>k==='all'?`<button type="button" data-k="all" aria-pressed="true">הכול</button>`:`<button type="button" data-k="${k}" aria-pressed="false" style="--c:${cats[k].c}"><i></i>${cats[k].name}</button>`).join('');
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
   chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  places.forEach(p=>{const on=k==='all'||p.cat===k;on?markers[p.id].addTo(map):markers[p.id].remove();list.querySelector(`[data-id="${p.id}"]`).hidden=!on});
+  map.closePopup();
+  const sel=places.filter(p=>k==='all'||p.cat===k);
+  places.forEach(p=>{const on=sel.includes(p);const m=markers[p.id];m.setOpacity(on?1:.25);m.setZIndexOffset(on?1000:0);
+    const el=m.getElement();if(el)el.classList.toggle('hot',on&&k!=='all');list.querySelector(`[data-id="${p.id}"]`).hidden=!on});
+  const fit=sel.length===1?()=>map.flyTo([sel[0].lat,sel[0].lng],16):()=>map.flyToBounds(L.latLngBounds(sel.map(p=>[p.lat,p.lng])),{maxZoom:16,paddingTopLeft:[40,70],paddingBottomRight:[40,40]});
+  fit();document.getElementById('map').scrollIntoView({behavior:'smooth',block:'center'});
 });
 }
 </script>
