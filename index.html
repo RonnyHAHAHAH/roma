@@ -26,6 +26,10 @@ header{background:var(--terra);color:#fff7d6;padding-bottom:0}
 .coverband h1{position:absolute;z-index:1;inset:auto 0 0 0;padding:0 max(5vw,16px) 8px;max-width:1240px;margin:0 auto}
 header{padding-top:12px}
 .coverband h1{font-size:clamp(64px,13vw,150px);line-height:.85;color:#fff3b8;text-shadow:0 2px 24px #0005}
+.coverband h1{text-align:center}
+.coverband h1 .big{display:block;font:400 clamp(60px,12vw,150px)/.9 Anton,"Arial Narrow",sans-serif;letter-spacing:.01em;text-transform:uppercase;color:#fff3b8}
+.coverband h1 .big i{font:400 1.05em/1 "Pinyon Script",cursive;text-transform:none;color:#c8264f;text-shadow:none;margin:0 -.12em;vertical-align:-.04em}
+.coverband h1 .sub{display:block;margin-top:14px;font:400 clamp(46px,7vw,80px)/1 Karantina,sans-serif;color:#fff7d6}
 .coverband h1 bdi{font:400 clamp(72px,14vw,170px)/.8 "Pinyon Script",cursive;color:#c8264f;text-shadow:none;display:inline-block;margin-inline-start:.3em;transform:translateY(.12em) rotate(-4deg)}
 header p{margin:12px 0 0;font-size:18px;max-width:60ch;color:#fff7d6}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
@@ -70,7 +74,7 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding-bottom:40px}
 <body>
 <section class="coverband">
   <img src="cover.jpg" alt="">
-  <h1>ההמלצות שלי <span style="white-space:nowrap">ל<bdi>Roma</bdi></span></h1>
+  <h1><span class="big" dir="ltr">Roni <i>in</i> Rome</span><span class="sub">ההמלצות שלי לרומא</span></h1>
 </section>
 <header class="band">
   <div class="wrap">
