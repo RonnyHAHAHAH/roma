@@ -6,11 +6,11 @@
 <title>ההמלצות שלי לרומא</title>
 <meta name="claude:search" content="A personal Rome travel guide in Hebrew with recommended places pinned on an interactive map of the city centre. Each place has a photo, a short note and a button that opens directions. Includes restaurants, gelato, shops, sights and nightlife on Via del Corso. Retro 1970s poster style: hot pink, butter yellow, tall condensed type and a script accent, over a warm-toned map with Via del Corso marked. Similar to a shared city tips list or travel map.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Anton&family=Pinyon+Script&family=Assistant:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@300;400;700&family=Anton&family=Pinyon+Script&family=Assistant:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f8efc8,#231a1d);--ink:light-dark(#2b1d1f,#f8efc8);--soft:light-dark(#6f5a55,#cdbfa8);
+--bg:light-dark(#fdf9ec,#231a1d);--ink:light-dark(#2b1d1f,#f8efc8);--soft:light-dark(#6f5a55,#cdbfa8);
 --terra:#ee7aa3;--ochre:#f6e58f;--green:light-dark(#e2457f,#f17aa6);--card:light-dark(#fffaf0,#33262a);--line:light-dark(#f2c7d6,#4a353b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -26,7 +26,7 @@ header{background:var(--terra);color:#fff7d6;padding-bottom:0}
 .coverband h1{position:absolute;z-index:1;inset:auto 0 0 0;padding:0 max(5vw,16px) 8px;max-width:1240px;margin:0 auto}
 header{padding-top:12px}
 .coverband h1{font-size:clamp(64px,13vw,150px);line-height:.85;color:#fff3b8;text-shadow:0 2px 24px #0005}
-.coverband h1 span{text-shadow:none;font:400 clamp(34px,6vw,72px)/1 "Pinyon Script",cursive;color:#c8264f;display:block;width:fit-content;margin:4px 8% 0 0;transform:rotate(-6deg)}
+.coverband h1 bdi{font:400 clamp(72px,14vw,170px)/.8 "Pinyon Script",cursive;color:#fff3b8;display:inline-block;margin-inline-start:.08em;transform:translateY(.12em) rotate(-4deg)}
 header p{margin:12px 0 0;font-size:18px;max-width:60ch;color:#fff7d6}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
 .chips button{font:700 16px Assistant,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:3px solid #fff;background:var(--c,#fff3b8);color:#3a2530;box-shadow:0 2px 6px #0002;cursor:pointer;transition:opacity .2s,transform .2s}
@@ -48,29 +48,30 @@ header p{margin:12px 0 0;font-size:18px;max-width:60ch;color:#fff7d6}
 .pop div{padding:10px 14px 14px}
 .pop h3{font-size:20px;margin-bottom:4px}
 .pop a{color:var(--green);font-weight:700}
-main h2{color:var(--green);font-size:clamp(48px,8vw,84px);margin-bottom:20px}
+main h2{font-weight:300;color:var(--green);font-size:clamp(48px,8vw,84px);margin-bottom:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:20px}
 .card{box-shadow:inset 0 0 0 1px var(--line);display:grid;grid-template-columns:150px minmax(0,1fr);background:var(--card);border-radius:18px;overflow:hidden;border:0;cursor:pointer}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:36px}.tips p{margin:0;background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:inset 0 0 0 1px var(--line)}
 .card.noimg{grid-template-columns:minmax(0,1fr)}
 .card img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}
 .card .txt{padding:18px 20px}
 .tag{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--ink);background:var(--c);padding:2px 10px 2px 4px;border-radius:99px}
 .tag i{width:22px;height:22px;border-radius:50%;background:#fff8;color:#3a2530;font:700 13px/22px Assistant;text-align:center;font-style:normal}
-.card h3{font-family:Anton,Karantina,sans-serif;font-weight:400;letter-spacing:.01em;font-size:30px;margin:6px 0 2px}
+.card h3{font-family:Karantina,sans-serif;font-weight:400;letter-spacing:.01em;font-size:38px;margin:6px 0 2px}
 .where{color:var(--soft);font-size:15px;margin:0 0 8px}
 .card p{margin:0 0 10px}
-.tip{background:light-dark(#f6e58f,#4a3a22);border-radius:10px;padding:8px 12px;font-size:15px}
+.tip{background:light-dark(#fbf2d2,#4a3a22);border-radius:10px;padding:8px 12px;font-size:15px}
 .go{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 16px;border-radius:99px;background:var(--green);color:#fff;font-weight:700;text-decoration:none}
 footer{color:var(--soft);font-size:14px;text-align:center;padding-bottom:40px}
 .corso{background:#fff3b8;color:#c8264f;border:0;font:700 14px Assistant,sans-serif}.corso::before{display:none}
-@media(max-width:600px){.card{grid-template-columns:minmax(0,1fr)}.card img{height:200px;min-height:0}.card .txt{padding:16px}.card h3{font-size:26px}.coverband{height:68vh;min-height:420px}#map{height:72vh;border-width:4px}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scrollbar-width:none}.chips button{flex:none}.band{padding-block:24px}}
+@media(max-width:600px){.card{grid-template-columns:minmax(0,1fr)}.card img{height:200px;min-height:0}.card .txt{padding:16px}.card h3{font-size:34px}.coverband{height:68vh;min-height:420px}#map{height:72vh;border-width:4px}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scrollbar-width:none}.chips button{flex:none}.band{padding-block:24px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <section class="coverband">
   <img src="cover.jpg" alt="">
-  <h1>ההמלצות שלי לרומא <span>Roma</span></h1>
+  <h1>ההמלצות שלי ל<bdi>Roma</bdi></h1>
 </section>
 <header class="band">
   <div class="wrap">
@@ -81,6 +82,7 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding-bottom:40px}
 </header>
 <main class="band">
   <div class="wrap">
+    <div class="tips"><p><b>🍝 ארוחת ערב:</b> הכי מומלץ לאכול בטרסטוורה או בטסטצ׳ו. האיטלקים מתחילים לאכול ארוחת ערב מאוחר, בסביבות 21:00.</p><p><b>🍹 אפריטיבו:</b> סביב קמפו דה פיורי ופיאצה נבונה, ומשם ממשיכים לטרסטוורה שקרובה ברגל.</p><p><b>🌙 לצאת:</b> טרסטוורה וקמפו דה פיורי הם המיינסטרים. לחוויה אותנטית יותר, סן לורנצו.</p></div>
     <h2>כל ההמלצות</h2>
     <div class="grid" id="list"></div>
   </div>
@@ -90,13 +92,13 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding-bottom:40px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
-const cats={gelato:{name:'גלידה',c:'#9fe3d3'},wine:{name:'יין ואוכל',c:'#ffb3c7'},shop:{name:'קניות',c:'#ffd29a'},sight:{name:'אטרקציות',c:'#a9c8ff'},night:{name:'חיי לילה',c:'#d6b8f5'}};
+const cats={gelato:{name:'גלידה',c:'#9fe3d3'},wine:{name:'מסעדות ויין',c:'#ffb3c7'},pizza:{name:'פיצה',c:'#fff09a'},shop:{name:'קניות',c:'#ffd29a'},sight:{name:'אטרקציות',c:'#a9c8ff'},night:{name:'חיי לילה',c:'#d6b8f5'}};
 const places=[
  {id:'viale',cat:'gelato',name:'Gelateria del Viale',where:'טרסטוורה · Piazza G.G. Belli 9F',lat:41.8899,lng:12.4726,img:'p1.jpg',
-  text:'גלידריה ותיקה מ-1985, קטנה ומלאת קסם, ממש בכניסה לטרסטוורה. גלידה טרייה שמכינים כל יום.',
+  text:'הגלידה האהובה עלינו ברומא! גלידריה ותיקה מ-1985, קטנה ומלאת קסם, ממש בכניסה לטרסטוורה. גלידה טרייה שמכינים כל יום.',
   tip:'מושלם לעצירה בדרך לארוחת ערב בטרסטוורה.',q:'Gelateria del Viale Piazza Belli Roma'},
  {id:'goccetto',cat:'wine',name:'Il Goccetto',where:'ליד קמפו דה פיורי · Via dei Banchi Vecchi 14',lat:41.8977,lng:12.4685,img:'p2.jpg',
-  text:'בר יין קטן ואינטימי עם קירות מלאים בבקבוקים. מזמינים כוס או בקבוק, ולידם צלחות גבינות ונקניקים.',
+  text:'מקום אש ליין טוב, והמון איטלקים באפריטיבו. בר יין קטן ואינטימי עם קירות מלאים בבקבוקים. מזמינים כוס או בקבוק, ולידם צלחות גבינות ונקניקים.',
   tip:'סגור בימי ראשון. בערב מתמלא, כדאי להגיע מוקדם.',q:'Il Goccetto Via dei Banchi Vecchi 14 Roma'},
  {id:'zara',cat:'shop',name:'Zara',where:'ויה דל קורסו · Palazzo Bocconi, Via del Corso 189',lat:41.9020,lng:12.4805,
   text:'סניף הדגל של זארה בארמון מהמאה ה-19, חמש קומות. שווה להיכנס גם בשביל הבניין.',q:'Zara Palazzo Bocconi Via del Corso 189 Roma'},
@@ -125,14 +127,39 @@ const places=[
   tip:'כיף לשבת ולראות את הציירים ואת אמני הרחוב. המסעדות בכיכר עצמה יקרות, אז אוכלים ברחובות שמסביב. בדצמבר יש בכיכר שוק חג המולד.',q:'Piazza Navona Roma'},
  {id:'trastevere',cat:'night',name:'Trastevere',where:'השכונה שמעבר לטיבר',lat:41.8894,lng:12.4700,
   text:'השכונה הכי שמחה ברומא: סמטאות מרוצפות, קירות עם קיסוס, כביסה בין החלונות וטרטוריות על כל פינה. בערב השכונה מתעוררת, וצעירים קונים בקבוק יין ויושבים על המדרגות של המזרקה בפיאצה סנטה מריה או בפיאצה טרילוסה ליד גשר סיסטו. פשוט משוטטים, עוצרים לאפרול ונשארים עד מאוחר.',
-  tip:'מגיעים לקראת השקיעה, הולכים לאיבוד בסמטאות ומסיימים בגלידה בדל ויאלה (מספר 1).',q:'Piazza di Santa Maria in Trastevere Roma'}
+  tip:'מגיעים לקראת השקיעה, הולכים לאיבוד בסמטאות ומסיימים בגלידה בדל ויאלה (מספר 1).',q:'Piazza di Santa Maria in Trastevere Roma'},
+ {id:'campo',cat:'night',name:"Campo de' Fiori",where:'קמפו דה פיורי · ליד פיאצה נבונה',lat:41.8956,lng:12.4722,
+  text:'הכיכר של שוק הפרחים, ובערב אחד ממוקדי היציאה המרכזיים, ממש מיינסטרים ומפוצץ תיירים. סביבה ובין קמפו לפיאצה נבונה זה האזור הכי טוב לאפריטיבו.',
+  tip:'אחרי האפריטיבו ממשיכים ברגל לטרסטוורה, ממש קרוב.',q:"Campo de' Fiori Roma"},
+ {id:'sanlorenzo',cat:'night',name:'San Lorenzo',where:'סן לורנצו · שכונת הסטודנטים',lat:41.8975,lng:12.5155,
+  text:'בשביל חוויה יותר אותנטית ופחות תיירותית. שכונת הסטודנטים של רומא, עם גרפיטי, ברים קטנים ובירה זולה. כמו הפלורנטין של רומא.',q:'San Lorenzo Roma'},
+ {id:'testaccio',cat:'wine',name:'Testaccio',where:'טסטצ׳ו · אזור המסעדות של המקומיים',lat:41.8790,lng:12.4755,
+  text:'יחד עם טרסטוורה, האזור הכי מומלץ לארוחת ערב. שכונה רומאית עממית עם המון מקומות טובים שבעיקר מקומיים אוכלים בהם, והמטבח הרומאי הקלאסי במיטבו.',
+  tip:'כאן לחפש קרבונרה, קאצ׳ו א פפה ואמטריצ׳אנה אמיתיות.',q:'Testaccio Roma'},
+ {id:'cipasso',cat:'wine',name:'Cipasso Bistrot',where:'ליד הפנתיאון · Via Metastasio 21',lat:41.9013,lng:12.4760,
+  text:'מקום מדהים עם בערך הפסטה הכי טעימה שאכלתי בחיים.',tip:'מקום קטן, כדאי להזמין שולחן מראש.',q:'Cipasso Bistrot Via Metastasio 21 Roma'},
+ {id:'bonelli',cat:'wine',name:'Osteria Bonelli',where:'Viale dell\'Acquedotto Alessandrino 172 · מחוץ למרכז',lat:41.8765,lng:12.5463,far:1,
+  text:'קצת רחוק מהמרכז, אבל אוכל רומאי קלאסי מצוין במחירים של שכונה.',tip:'שווה מונית או אובר, במיוחד לארוחת ערב.',q:'Osteria Bonelli Viale dell Acquedotto Alessandrino 172 Roma'},
+ {id:'eataly',cat:'wine',name:'Eataly',where:'אוסטיינזה · Piazzale XII Ottobre 1492',lat:41.8712,lng:12.4866,
+  text:'קניון של אוכל עם המון דוכנים ומסעדות מכל אזורי איטליה. קצת ממוסחר, אבל מעניין לקפוץ.',q:'Eataly Roma Ostiense'},
+ {id:'poeta',cat:'pizza',name:'Dar Poeta',where:'טרסטוורה · Vicolo del Bologna 45',lat:41.8914,lng:12.4686,
+  text:'פיצריה אהובה בלב טרסטוורה, עם פיצה רומאית דקה ופריכה.',q:'Dar Poeta Roma'},
+ {id:'baffetto',cat:'pizza',name:'Da Baffetto',where:'ליד פיאצה נבונה · Via del Governo Vecchio',lat:41.8983,lng:12.4703,
+  text:'פיצריה רומאית קלאסית ואגדית, עם בצק דק ופריך ותנור עצים.',tip:'יש תור בערב, אבל הוא זז מהר.',q:'Pizzeria Da Baffetto Roma'},
+ {id:'piccolobuco',cat:'pizza',name:'Piccolo Buco',where:'ליד טרווי · Via del Lavatore 91',lat:41.9013,lng:12.4846,
+  text:'פיצריה קטנה ממש ליד מזרקת טרווי, עם בצק מעולה.',tip:'המקום קטן מאוד, כדאי להזמין מראש.',q:'Piccolo Buco Via del Lavatore 91 Roma'},
+ {id:'crispino',cat:'gelato',name:'Il Gelato di San Crispino',where:'ליד טרווי · Via della Panetteria 42',lat:41.9016,lng:12.4848,
+  text:'גלידה טבעית בטעמים עדינים, בלי צבעים מלאכותיים.',q:'Il Gelato di San Crispino Via della Panetteria Roma'},
+ {id:'gracchi',cat:'gelato',name:'Gelateria dei Gracchi',where:'ליד פיאצה דל פופולו · Via di Ripetta 261',lat:41.9097,lng:12.4761,
+  text:'גלידה ארטיזנלית מעולה, עצירה מושלמת בדרך מהקורסו או מפיאצה דל פופולו.',q:'Gelateria dei Gracchi Via di Ripetta 261 Roma'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const gmap=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q);
-const bounds=L.latLngBounds([41.872,12.445],[41.912,12.502]);const b14=L.latLngBounds([41.853,12.414],[41.935,12.546]);
+const bounds=L.latLngBounds([41.872,12.445],[41.912,12.502]);const b14=L.latLngBounds([41.853,12.414],[41.935,12.566]);const b15=L.latLngBounds([41.8614,12.4365],[41.9186,12.5574]);
 const mz=14;
 const map=L.map('map',{maxBounds:b14,minZoom:mz,maxZoom:17,scrollWheelZoom:false}).setView([41.894,12.471],15);
-L.tileLayer('tiles/{z}/{x}/{y}.png',{minZoom:14,maxZoom:17,maxNativeZoom:15,bounds:b14,attribution:'© OpenStreetMap'}).addTo(map);
+L.tileLayer('tiles/{z}/{x}/{y}.png',{minZoom:14,maxZoom:14,bounds:b14,attribution:'© OpenStreetMap'}).addTo(map);
+L.tileLayer('tiles/{z}/{x}/{y}.png',{minZoom:15,maxZoom:17,maxNativeZoom:15,bounds:b15}).addTo(map);
 L.polyline([[41.9107,12.4764],[41.8962,12.4823]],{color:'#c8264f',weight:6,opacity:.85,lineCap:'round'}).addTo(map)
  .bindTooltip('Via del Corso · רחוב הקניות',{permanent:true,direction:'left',offset:[-14,0],className:'corso'});
 const markers={};
@@ -142,7 +169,7 @@ places.forEach((p,i)=>{
   markers[p.id]=L.marker([p.lat,p.lng],{icon,title:p.name}).addTo(map).bindPopup(
    `<div class="pop">${p.img?`<img src="${esc(p.img)}" alt="">`:''}<div><h3>${esc(p.name)}</h3>${esc(p.text.split('. ')[0].replace(/\.?$/,'.'))}<button type="button" class="more" data-card="${p.id}">לכל ההסבר ↓</button><a href="${gmap(p)}" target="_blank" rel="noopener">נווטי לשם ←</a></div></div>`,{maxWidth:240,autoPanPadding:[20,20]});
 });
-map.fitBounds(L.latLngBounds(places.map(p=>[p.lat,p.lng])),{maxZoom:16,paddingTopLeft:[40,60],paddingBottomRight:[40,30]});
+map.fitBounds(L.latLngBounds(places.filter(p=>!p.far).map(p=>[p.lat,p.lng])),{maxZoom:16,paddingTopLeft:[40,90],paddingBottomRight:[40,30]});
 const list=document.getElementById('list');
 list.innerHTML=places.map((p,i)=>`<article class="card${p.img?'':' noimg'}" tabindex="0" data-id="${p.id}" data-cat="${p.cat}" style="--c:${cats[p.cat].c}">
  ${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`:''}
@@ -159,10 +186,10 @@ chips.innerHTML=used.map(k=>k==='all'?`<button type="button" data-k="all" aria-p
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
   chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   map.closePopup();
-  const sel=places.filter(p=>k==='all'||p.cat===k);
+  const sel=places.filter(p=>k==='all'||p.cat===k);const fs=k==='all'?sel.filter(p=>!p.far):sel;
   places.forEach(p=>{const on=sel.includes(p);const m=markers[p.id];m.setOpacity(on?1:.25);m.setZIndexOffset(on?1000:0);
     const el=m.getElement();if(el)el.classList.toggle('hot',on&&k!=='all');list.querySelector(`[data-id="${p.id}"]`).hidden=!on});
-  const fit=sel.length===1?()=>map.flyTo([sel[0].lat,sel[0].lng],16):()=>map.flyToBounds(L.latLngBounds(sel.map(p=>[p.lat,p.lng])),{maxZoom:16,paddingTopLeft:[40,70],paddingBottomRight:[40,40]});
+  const fit=sel.length===1?()=>map.flyTo([sel[0].lat,sel[0].lng],16):()=>map.flyToBounds(L.latLngBounds(fs.map(p=>[p.lat,p.lng])),{maxZoom:16,paddingTopLeft:[40,70],paddingBottomRight:[40,40]});
   fit();document.getElementById('map').scrollIntoView({behavior:'smooth',block:'center'});
 });
 }
